@@ -1,0 +1,22 @@
+services:
+
+  node_a:
+    build: ./node_a
+    container_name: node_a
+    environment:
+      ENCRYPTION_KEY: "${ENCRYPTION_KEY}"
+    depends_on:
+      - node_b
+
+  node_b:
+    build: ./node_b
+    container_name: node_b
+    environment:
+      ENCRYPTION_KEY: "${ENCRYPTION_KEY}"
+    ports:
+      - "5000:5000"
+    volumes:
+      - received_files:/app/received
+
+volumes:
+  received_files:
